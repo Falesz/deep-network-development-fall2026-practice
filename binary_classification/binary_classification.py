@@ -17,7 +17,7 @@ loss_fn = nn.BCEWithLogitsLoss()
 optimizer = torch.optim.Adam(model.parameters(), lr = 0.001)
 
 # Training hyperparameters
-num_of_epochs = 4000
+num_of_epochs = 10000
 
 # Training
 for epoch in range(num_of_epochs):
@@ -32,5 +32,6 @@ for epoch in range(num_of_epochs):
 print("Predictions:\n")
 with torch.no_grad():
     for value in [x for x in range(0, 101, 5)]:
-        prediction = model(torch.tensor([[float(value)]]))
-        print(f"{value} -> {prediction.item():.4f}")
+        probabilities = torch.sigmoid(model(torch.tensor([[float(value)]])))
+        predictions = (probabilities > 0.5).float()
+        print(f"{value} -> {predictions.item():.4f}")
